@@ -4,17 +4,36 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold  # plis pour le TargetEncoder
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline  # enchaîne préparation puis modèle
-from sklearn.preprocessing import  MinMaxScaler,OneHotEncoder,RobustScaler,StandardScaler,TargetEncoder 
-
+from sklearn.preprocessing import (
+    MinMaxScaler,
+    OneHotEncoder,
+    RobustScaler,
+    StandardScaler,
+    TargetEncoder,
+)
 
 # COLLE ICI les deux lignes affichées par la commande ci-dessus
 NUMERIQUES = [
-    "age", "balance", "day", "campaign", "pdays", "previous",
-    "deja_contacte", "solde_negatif", "nb_contacts_total",
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "deja_contacte",
+    "solde_negatif",
+    "nb_contacts_total",
 ]  # les 9 colonnes de nombres (int64)
 CATEGORIELLES = [
-    "job", "marital", "education", "default", "housing",
-    "loan", "contact", "poutcome", "tranche_age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "poutcome",
+    "tranche_age",
 ]  # les 9 colonnes de texte, sauf month
 TAUX_MOIS = ["month"]  # le mois → son taux de « oui »
 
