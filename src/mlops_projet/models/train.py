@@ -13,6 +13,8 @@ from mlops_projet.models.evaluate import cout_metier, meilleur_seuil
 from mlops_projet.models.pipeline import MODELES, SCALERS
 from mlops_projet.models.tuning import rechercher
 
+MODEL_NAME = "bank-marketing"
+
 SEUILS = np.round(np.arange(0.05, 0.55, 0.05), 2)
 
 TRUSTED_TYPES = [
@@ -27,6 +29,9 @@ def main() -> None:
     parser.add_argument("--model", default="logreg", choices=MODELES)
     parser.add_argument("--scaler", default="standard", choices=list(SCALERS))
     args = parser.parse_args()
+    parser.add_argument("--register", action="store_true")
+    
+   
 
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
 
@@ -42,6 +47,9 @@ def main() -> None:
         ).stdout
         != ""
     )
+    
+    if args.register and dirty:
+        raise SystemExit("Refusé : commitez d'abord avant --register.")
 
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment("bank-marketing")
@@ -74,17 +82,17 @@ def main() -> None:
             }
         )
 
-        mlflow.set_tags(
-            {
-                "data_md5": md5,
-                "git_dirty": dirty,
-            }
-        )
+        mlflow.set_tags({
+        "data_md5": md5,
+        "git_dirty": dirty,
+        "candidat": args.register,
+        })
 
         mlflow.sklearn.log_model(
-            pipeline,
-            name="model",
-            skops_trusted_types=TRUSTED_TYPES,
+        pipeline,
+        name="model",
+        skops_trusted_types=TRUSTED_TYPES,
+        registered_model_name=MODEL_NAME if args.register else None,
         )
 
         print(f"{args.model}-{args.scaler} : seuil={seuil}, cout_val={cout_val:.0f} €")
