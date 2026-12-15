@@ -1,8 +1,13 @@
 import pandas as pd
+import pytest
 
-from mlops_projet.data.load import load_bank_data
+from mlops_projet.data.load import DATA_PATH, load_bank_data
 from mlops_projet.features.build import build_features, build_target
 
+pytestmark = pytest.mark.skipif(
+    not DATA_PATH.exists(),
+    reason="pas de data/ sur GitHub",
+)
 
 def test_pas_de_fuite():
     features = build_features(load_bank_data())
@@ -30,3 +35,5 @@ def test_meme_calcul_entrainement_et_prediction():
     client = df.iloc[0].drop(["duration", "y"]).to_dict()
     prediction = build_features(pd.DataFrame([client]))
     pd.testing.assert_frame_equal(entrainement, prediction)
+
+
