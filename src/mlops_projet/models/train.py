@@ -28,9 +28,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="logreg", choices=MODELES)
     parser.add_argument("--scaler", default="standard", choices=list(SCALERS))
-    args = parser.parse_args()
     parser.add_argument("--register", action="store_true")
-    
+    args = parser.parse_args()
    
 
     X_train, X_val, X_test, y_train, y_val, y_test = charger_et_decouper()
